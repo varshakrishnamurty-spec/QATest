@@ -1,0 +1,19 @@
+{
+  "name": "sf-lightning-explorer-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Config-driven Playwright harness to explore a Salesforce Lightning app and emit a positive/negative scenario map.",
+  "type": "commonjs",
+  "scripts": {
+    "explore": "node lib/run.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

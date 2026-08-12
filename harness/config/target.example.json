@@ -1,0 +1,43 @@
+{
+  "$comment": "Copy to target.json and edit for the app/object you want to explore. This example targets the standard Account object so the harness is runnable out of the box; replace with your custom app/object.",
+  "app": {
+    "name": "Sales",
+    "launcherLabel": "Sales",
+    "loginUrl": "https://samsara--int.sandbox.my.salesforce.com",
+    "instanceUrl": "https://samsara--int.sandbox.lightning.force.com"
+  },
+  "navigation": {
+    "expectedTabs": ["Home", "Accounts", "Contacts", "Opportunities"]
+  },
+  "objects": [
+    {
+      "apiName": "Account",
+      "label": "Accounts",
+      "tab": "Accounts",
+      "listViews": ["All Accounts", "My Accounts"],
+      "create": {
+        "requiredFields": [
+          { "label": "Account Name", "type": "text", "valid": "QA-EXPLORE Acct" }
+        ],
+        "validationRules": [
+          {
+            "$comment": "Seed the strongest negative cases from real rules. Example placeholder below.",
+            "name": "example_positive_revenue",
+            "field": "Annual Revenue",
+            "invalidValue": "-5",
+            "expectedError": "must be positive"
+          }
+        ],
+        "picklistDependencies": [],
+        "duplicateRule": true
+      },
+      "actions": ["New", "Edit", "Delete"],
+      "flows": []
+    }
+  ],
+  "explore": {
+    "createTestData": false,
+    "testDataPrefix": "QA-EXPLORE-",
+    "screenshotEachStep": true
+  }
+}

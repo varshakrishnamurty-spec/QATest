@@ -1,0 +1,18 @@
+# Secrets — never commit
+harness/.env
+**/.env
+harness/config/target.json      # per-org config may contain internal URLs; keep only the example
+storageState.json
+**/storageState.json
+
+# Node / Playwright
+node_modules/
+harness/node_modules/
+harness/playwright-report/
+harness/test-results/
+harness/blob-report/
+**/*.log
+
+# Crawl output & screenshots (regenerated per run)
+docs/*-crawl.json
+harness/screenshots/
